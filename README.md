@@ -27,11 +27,30 @@ It also copies everything the sensor sends to other programs on the node.
 
 ## Try it on a laptop
 
-```
-python3 -m scapegoat sim toy --bind 127.0.0.1:47001 &
-python3 -m scapegoat serve --config deploy/scapegoat.toml
-python3 -m scapegoat status
-```
+Open three terminals in the repository root. This example uses the local toy simulator.
+
+1. Start the simulator in the first terminal.
+
+   ```sh
+   python3 -m scapegoat sim toy --bind 127.0.0.1:47001
+   ```
+
+2. Start the service in the second terminal. Leave both processes running.
+
+   ```sh
+   python3 -m scapegoat serve --config deploy/scapegoat.toml
+   ```
+
+3. Check the session in the third terminal.
+
+   ```sh
+   python3 -m scapegoat status
+   ```
+
+   Look for `sensor` with kind `SIMULATOR`. If the state is `establishing`, check again in a few seconds.
+   The session is ready when the state changes to `established`.
+
+Press Ctrl+C in the second terminal, then in the first, to stop the example.
 
 ## Install on a node
 
